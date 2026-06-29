@@ -1,0 +1,10 @@
+<lightning-datable key-field="id" data={data} columns={columns}></lightning-datable>
+
+<template>
+    <lightning-card>
+        <lightning-input type="text" label="First Name" ></lightning-input>
+        <lightning-input type="text" label="Last Name"></lightning-input>
+        <lightning-input type="text" label="Email"></lightning-input>
+        <lightning-button label="Save" variant="brand" onclick={handleSave}></lightning-button>
+    </lightning-card>
+</template>

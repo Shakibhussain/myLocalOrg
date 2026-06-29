@@ -1,0 +1,22 @@
+<!--
+  @description       : Pagination Lightning Web Component
+  @author            : Shakib Hussain / MindRuby
+  @group             : 
+  @last modified on  : 02-19-2026
+  @last modified by  : Shakib Hussain / MindRuby
+-->
+<template>
+    <template lwc:if={uiState.isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <template lwc:else>    
+    <lightning-datatable key-field="id" data={data} columns={columns}></lightning-datatable>
+    <!-- make them in center use slds -->
+    <div class="slds-align_absolute-center slds-m-top_medium">
+        <lightning-button variant="brand" label="Back" onclick={handleBack} disabled={disablePrevious}></lightning-button>&nbsp;
+        Total Records: {pageData.totalRecords}
+        Page {pageData.pageNumber} of {pageData.totalPages} &nbsp;
+        <lightning-button variant="brand" label="Next" onclick={handleNext} disabled={disableNext}></lightning-button>
+    </div>
+    </template>
+</template>
